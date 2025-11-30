@@ -434,6 +434,17 @@ subdir('src/lxc/cmd')
 public_programs = []
 subdir('src/lxc/tools')
 
+## P_PIDFD
+test_code = '''
+#include <sys/wait.h>
+void func() { siginfo_t s; int r = waitid(P_PIDFD, 0, &s, 0); }
+'''
+if cc.compiles(test_code, name: 'waitid(P_PIDFD, ...)')
+    srcconf.set('HAVE_P_PIDFD', 1)
+  else
+    srcconf.set('HAVE_P_PIDFD', 0)
+endif
+
 found_syscalls = []
 missing_syscalls = []
 
